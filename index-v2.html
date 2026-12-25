@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Yojna &amp; CSC Tools — Sarkari Yojana &amp; Free Online Tools</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --primary: #1d4ed8;
+      --accent: #0ea5e9;
+      --hero-start: #0f172a;
+      --hero-mid: #1e3a8a;
+      --hero-end: #0ea5e9;
+    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f4f7fb; color: #0f172a; }
+    .gradient-hero { background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 55%, var(--hero-end) 100%); }
+    .tricolor-bar { height: 4px; background: linear-gradient(90deg, #f97316 0%, #ffffff 50%, #16a34a 100%); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Tricolor Top Bar -->
+  <div id="topBar" class="tricolor-bar w-full"></div>
+
+  <!-- Navbar -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div id="brandBadge" class="w-9 h-9 rounded-xl bg-blue-700 text-white font-extrabold flex items-center justify-center shadow">
+          UP
+        </div>
+        <div>
+          <div id="brandName" class="font-extrabold text-slate-900 leading-tight text-base sm:text-lg">UP Yojna &amp; CSC Tools</div>
+          <div id="brandSub" class="text-[11px] text-slate-500 leading-none">Sarkari Yojana &amp; Online Form Sahayata</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#important-info" class="hover:text-blue-700 transition">Important Info</a>
+        <a href="#tools-section" class="hover:text-blue-700 transition">Tools</a>
+        <a href="#yojana-section" class="hover:text-blue-700 transition">Yojana List</a>
+        <a href="#form-help" class="hover:text-blue-700 transition">Form Help</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnAdminNav" onclick="openAdminDashboard()" class="hidden px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Admin Panel
+        </button>
+        <button id="btnMyAppsNav" onclick="openMyApps()" class="hidden px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          Meri Applications
+        </button>
+        <button id="btnAuthNav" onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Login / Register
+        </button>
+        <button id="btnLogoutNav" onclick="logout()" class="hidden px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs sm:text-sm font-semibold transition">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="gradient-hero text-white py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Uttar Pradesh Digital Seva Portal
+        </span>
+        <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          UP Yojna &amp; CSC Tools
+        </h1>
+        <p id="heroSubtitle" class="mt-3 text-sky-100 text-sm sm:text-base max-w-2xl">
+          Sabhi UP Sarkari Yojanaon ki jaankari, direct official online apply links, form bharne ki sahayata aur free Document &amp; Important CSC Tools ek hi jagah.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#tools-section" class="px-5 py-2.5 rounded-xl bg-white text-blue-900 font-bold text-sm hover:bg-sky-50 shadow transition">
+            Free Tools Use Karein
+          </a>
+          <a href="#yojana-section" class="px-5 py-2.5 rounded-xl bg-sky-500/30 border border-white/30 text-white font-semibold text-sm hover:bg-sky-500/40 transition">
+            UP Yojana Dekhein
+          </a>
+          <a href="https://wa.me/919598120284?text=Namaste%2C%20mujhe%20UP%20Yojna%20aur%20online%20form%20help%20chahiye." target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow transition">
+            WhatsApp Help: 9598120284
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- Important Information Panel -->
+    <section id="important-info" class="rounded-2xl bg-gradient-to-r from-orange-50 via-white to-emerald-50 border-2 border-orange-300 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-bold uppercase tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-orange-500 animate-ping"></span>
+            Important Information
+          </div>
+          <h2 id="infoHeading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            UP CM Kamal Yojana — <span class="text-emerald-700">Form Open</span>
+          </h2>
+          <p id="infoDesc" class="text-sm text-slate-600 max-w-3xl">
+            Official portal <strong>cmkamal.up.gov.in</strong> 24 ghante open hai. Behtar speed ke liye subah jaldi ya raat mein apply karein. Free madad Gram Sachivalaya, CSC ya urban local office se bhi mil sakti hai.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="https://cmkamal.up.gov.in" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold shadow transition">
+            Direct Online Apply
+          </a>
+          <button onclick="prefillFormHelp('UP CM Kamal Yojana')" class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow transition">
+            Form Help Lein
+          </button>
+          <a href="https://wa.me/919598120284?text=Namaste%2C%20mujhe%20UP%20CM%20Kamal%20Yojana%20form%20bharne%20mein%20madad%20chahiye." target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow transition">
+            WhatsApp Help
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Document Tools & Important Tools Side-by-Side -->
+    <section id="tools-section" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Free Online CSC Tools</h2>
+          <p class="text-sm text-slate-500">Document Tools aur Important Tools aamne-saamne — kisi bhi tool par click karke turant use karein.</p>
+        </div>
+      </div>
+
+      <div id="toolsLayoutGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">D</div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">Document Tools</h3>
+                <p class="text-xs text-slate-500">Document &amp; Academic Tools</p>
+              </div>
+            </div>
+            <span id="docCountBadge" class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">0 Tools</span>
+          </div>
+          <div id="docToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">I</div>
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">Important Tools</h3>
+                <p class="text-xs text-slate-500">Photo, ID Card &amp; Print Tools</p>
+              </div>
+            </div>
+            <span id="impCountBadge" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">0 Tools</span>
+          </div>
+          <div id="impToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UP Yojana List -->
+    <section id="yojana-section" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">UP Sarkari Yojana List</h2>
+          <p class="text-sm text-slate-500">Direct official links se online apply karein ya Form Help button dabayein.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="yojanaSearch" type="text" placeholder="Yojana search karein..." oninput="renderYojanas()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-56" />
+          <select id="yojanaCategory" onchange="renderYojanas()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="All">All Categories</option>
+            <option value="Financial">Financial / Pension</option>
+            <option value="Education">Education / Youth</option>
+            <option value="Health">Health / Insurance</option>
+            <option value="Housing">Housing / Gas</option>
+            <option value="Agriculture">Agriculture</option>
+          </select>
+        </div>
+      </div>
+      <div id="yojanaGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Form Help Request Section -->
+    <section id="form-help" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <div class="max-w-2xl mb-5">
+        <h2 class="text-2xl font-extrabold text-slate-900">Online Form Sahayata Request</h2>
+        <p class="text-sm text-slate-500 mt-1">Apni details bhar kar submit karein — aapki application status tracker mein save ho jayegi.</p>
+      </div>
+      <form id="helpForm" onsubmit="submitHelpForm(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Poora Naam *</label>
+          <input id="helpName" type="text" required placeholder="Apna naam likhein" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+          <input id="helpMobile" type="tel" required pattern="[0-9]{10}" placeholder="10 digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Yojana / Service *</label>
+          <input id="helpYojana" type="text" required placeholder="e.g., UP CM Kamal Yojana" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">District / Village</label>
+          <input id="helpCity" type="text" placeholder="e.g., Gorakhpur" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Extra Message (Optional)</label>
+          <textarea id="helpMsg" rows="2" placeholder="Koi special jaankari ya sawaal..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm shadow transition">
+            Request Submit Karein
+          </button>
+          <a href="tel:+919598120284" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            Call: 9598120284
+          </a>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-8 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div>
+        <div class="font-bold text-white">UP Yojna &amp; CSC Tools</div>
+        <div class="text-xs text-slate-400">Informational &amp; Online Form Sahayata Portal • Contact: +91 9598120284</div>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="#important-info" class="hover:text-white">Important Info</a>
+        <a href="#tools-section" class="hover:text-white">Tools</a>
+        <a href="#yojana-section" class="hover:text-white">Yojana</a>
+        <button onclick="openAuthModal('admin')" class="text-slate-400 hover:text-amber-400 transition">Admin Login</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 class="font-bold text-slate-900 text-lg">Account Access</h3>
+        <button onclick="closeModal('authModal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div class="flex border-b border-slate-100 text-sm font-semibold">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-blue-700 border-b-2 border-blue-700">User Login</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2.5 text-slate-500">Register</button>
+        <button id="tabAdmin" onclick="switchAuthTab('admin')" class="flex-1 py-2.5 text-slate-500">Admin</button>
+      </div>
+      <div class="p-5">
+        <form id="formLogin" onsubmit="handleUserLogin(event)" class="space-y-3">
+          <input id="loginEmail" type="email" required placeholder="Email ID" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="loginPass" type="password" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm">Login</button>
+        </form>
+        <form id="formRegister" onsubmit="handleUserRegister(event)" class="hidden space-y-3">
+          <input id="regName" type="text" required placeholder="Poora Naam" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="regMobile" type="tel" required placeholder="Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="regEmail" type="email" required placeholder="Email ID" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="regPass" type="password" required minlength="4" placeholder="Password Banayein" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Create Account</button>
+        </form>
+        <form id="formAdmin" onsubmit="handleAdminLogin(event)" class="hidden space-y-3">
+          <input id="adminId" type="text" required placeholder="Admin ID" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <input id="adminPass" type="password" required placeholder="Admin Password" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">Secure Admin Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tool Modal -->
+  <div id="toolModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 id="toolModalTitle" class="font-bold text-slate-900 text-lg">Tool</h3>
+        <button onclick="closeModal('toolModal')" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <div id="toolModalBody" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- My Applications Modal -->
+  <div id="myAppsModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 class="font-bold text-slate-900 text-lg">Meri Applications</h3>
+        <button onclick="closeModal('myAppsModal')" class="text-slate-400 hover:text-slate-700 text-2xl font-bold">&times;</button>
+      </div>
+      <div id="myAppsBody" class="p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 bg-slate-900 text-white">
+        <div>
+          <h3 class="font-extrabold text-lg">Admin Control Dashboard</h3>
+          <p class="text-xs text-slate-300">Users, Applications, Design Studio &amp; Tool Manager</p>
+        </div>
+        <button onclick="closeModal('adminModal')" class="text-slate-300 hover:text-white text-2xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5">
+        <div id="adminKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
+          <button onclick="switchAdminTab('users')" id="adminTabUsers" class="px-3.5 py-1.5 rounded-lg bg-blue-700 text-white text-sm font-semibold">Users</button>
+          <button onclick="switchAdminTab('apps')" id="adminTabApps" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-sm font-semibold">Applications</button>
+          <button onclick="switchAdminTab('design')" id="adminTabDesign" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-sm font-semibold">Design Studio</button>
+          <button onclick="switchAdminTab('tools')" id="adminTabTools" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-sm font-semibold">Tool Manager</button>
+          <button onclick="exportConfigJSON()" class="ml-auto px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold">Export Config</button>
+          <button onclick="exportUsersCSV()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Export Users CSV</button>
+        </div>
+        <div id="adminContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-[60] px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl"></div>
+  <div id="printArea" class="hidden"></div>
+
+  <script>
+    const ADMIN_ID = 'Mrsushil';
+    const ADMIN_PASS = 'Sushil@5577';
+
+    const DEFAULT_DESIGN = {
+      theme: 'blue',
+      heroTitle: 'UP Yojna & CSC Tools',
+      heroSubtitle: 'Sabhi UP Sarkari Yojanaon ki jaankari, direct official online apply links, form bharne ki sahayata aur free Document & Important CSC Tools ek hi jagah.',
+      infoHeading: 'UP CM Kamal Yojana — Form Open',
+      infoDesc: 'Official portal cmkamal.up.gov.in 24 ghante open hai. Behtar speed ke liye subah jaldi ya raat mein apply karein. Free madad Gram Sachivalaya, CSC ya urban local office se bhi mil sakti hai.',
+      showInfoBanner: true,
+      sideBySideTools: true
+    };
+
+    const DEFAULT_TOOLS = [
+      { id: 'resume', group: 'doc', kind: 'builtin', name: 'Resume / CV Maker', desc: 'Professional biodata / resume bana kar print karein', url: '', visible: true },
+      { id: 'cover', group: 'doc', kind: 'builtin', name: 'Cover Letter Generator', desc: 'Job ya application ke liye cover letter', url: '', visible: true },
+      { id: 'admit', group: 'doc', kind: 'builtin', name: 'Admit Card Manager', desc: 'Roll no. aur exam date save aur track karein', url: '', visible: true },
+      { id: 'qpaper', group: 'doc', kind: 'builtin', name: 'Question Paper Maker', desc: 'Test ya school question paper format karein', url: '', visible: true },
+      { id: 'cgpa', group: 'doc', kind: 'builtin', name: 'CGPA Calculator', desc: 'CGPA se percentage aur percentage se CGPA', url: '', visible: true },
+      { id: 'qr', group: 'doc', kind: 'builtin', name: 'QR Code Generator', desc: 'Link ya text ka instant QR code banayein', url: '', visible: true },
+      { id: 'passport', group: 'imp', kind: 'builtin', name: 'Passport Photo Maker', desc: 'Single passport photo resize & download', url: '', visible: true },
+      { id: 'multi-passport', group: 'imp', kind: 'builtin', name: 'Multiple Passport Photo', desc: 'A4/4x6 sheet par multiple photos print', url: '', visible: true },
+      { id: 'pan-resize', group: 'imp', kind: 'builtin', name: 'PAN Photo & Sign Resizer', desc: 'PAN card size mein photo aur signature resize', url: '', visible: true },
+      { id: 'govt-id', group: 'imp', kind: 'builtin', name: 'Govt ID Card Print', desc: 'ID card front/back print-ready layout', url: '', visible: true },
+      { id: 'aadhaar-crop', group: 'imp', kind: 'builtin', name: 'Aadhaar Card Auto Crop', desc: 'Aadhaar image crop aur preview karein', url: '', visible: true },
+      { id: 'pvc-id', group: 'imp', kind: 'builtin', name: 'PVC ID Card Print', desc: 'PVC card size (85.6×54mm) preview', url: '', visible: true },
+      { id: 'wa-print', group: 'imp', kind: 'builtin', name: 'WhatsApp Image Print', desc: 'WhatsApp image ko clean print karein', url: '', visible: true },
+      { id: 'scanner', group: 'imp', kind: 'builtin', name: 'Smart Scanner', desc: 'Document photo ko bright B&W/Color scan banayein', url: '', visible: true }
+    ];
+
+    const yojanas = [
+      { title: 'UP CM Kamal Yojana', cat: 'Financial', desc: 'Online portal 24 ghante open. Sarkari sahayata aur direct apply.', url: 'https://cmkamal.up.gov.in' },
+      { title: 'PM Kisan Samman Nidhi', cat: 'Agriculture', desc: 'Kisanon ko ₹6,000/saal ki arthik madad.', url: 'https://pmkisan.gov.in' },
+      { title: 'UP Scholarship Portal', cat: 'Education', desc: 'Pre-matric & Post-matric chhatravritti online form.', url: 'https://scholarship.up.gov.in' },
+      { title: 'Ayushman Bharat (PM-JAY)', cat: 'Health', desc: '₹5 Lakh tak ka muft ilaaj health card.', url: 'https://beneficiary.nha.gov.in' },
+      { title: 'UP Pension Yojana (Old/Widow/Divyang)', cat: 'Financial', desc: 'Vridha, vidhwa aur divyang pension portal.', url: 'https://sspy-up.gov.in' },
+      { title: 'PM Ujjwala Yojana', cat: 'Housing', desc: 'Muft LPG gas connection online aavedan.', url: 'https://pmuy.gov.in' },
+      { title: 'UP Bhulekh (Khatauni)', cat: 'Agriculture', desc: 'Zameen ka naksha aur khatauni online dekhein.', url: 'https://upbhulekh.gov.in' },
+      { title: 'e-District UP (Income/Caste/Domicile)', cat: 'Education', desc: 'Aay, jaati, niwas praman patra online.', url: 'https://edistrict.up.gov.in' },
+      { title: 'PM Awas Yojana (Gramin/Shahri)', cat: 'Housing', desc: 'Pucca makan banane ke liye sarkari sahayata.', url: 'https://pmayg.nic.in' }
+    ];
+
+    function loadJSON(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+      catch { return fallback; }
+    }
+    function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+    let designConfig = { ...DEFAULT_DESIGN, ...loadJSON('up_design', {}) };
+    let toolsCatalog = loadJSON('up_tools', DEFAULT_TOOLS);
+    let users = loadJSON('up_users', [
+      { id: 'u1', name: 'Rahul Verma', email: 'rahul@example.com', mobile: '9876543210', pass: '123456', blocked: false, date: '2026-12-20' }
+    ]);
+    let apps = loadJSON('up_apps', [
+      { id: 'APP-1001', name: 'Rahul Verma', mobile: '9876543210', yojana: 'UP CM Kamal Yojana', city: 'Gorakhpur', msg: 'Form help chahiye', status: 'Pending', remark: '', userEmail: 'rahul@example.com', date: '2026-12-21' }
+    ]);
+    let session = loadJSON('up_session', null);
+    let currentAdminTab = 'users';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    const THEMES = {
+      blue:    { heroStart: '#0f172a', heroMid: '#1e3a8a', heroEnd: '#0ea5e9', badge: '#1d4ed8' },
+      emerald: { heroStart: '#064e3b', heroMid: '#047857', heroEnd: '#10b981', badge: '#059669' },
+      saffron: { heroStart: '#431407', heroMid: '#c2410c', heroEnd: '#f59e0b', badge: '#ea580c' },
+      slate:   { heroStart: '#020617', heroMid: '#1e293b', heroEnd: '#475569', badge: '#0f172a' }
+    };
+
+    function applyDesign() {
+      const th = THEMES[designConfig.theme] || THEMES.blue;
+      document.documentElement.style.setProperty('--hero-start', th.heroStart);
+      document.documentElement.style.setProperty('--hero-mid', th.heroMid);
+      document.documentElement.style.setProperty('--hero-end', th.heroEnd);
+      document.getElementById('brandBadge').style.backgroundColor = th.badge;
+
+      document.getElementById('heroTitle').textContent = designConfig.heroTitle;
+      document.getElementById('heroSubtitle').textContent = designConfig.heroSubtitle;
+      document.getElementById('infoHeading').innerHTML = esc(designConfig.infoHeading).replace('Form Open', '<span class="text-emerald-700">Form Open</span>');
+      document.getElementById('infoDesc').textContent = designConfig.infoDesc;
+      document.getElementById('important-info').classList.toggle('hidden', !designConfig.showInfoBanner);
+
+      const grid = document.getElementById('toolsLayoutGrid');
+      grid.className = designConfig.sideBySideTools
+        ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-start'
+        : 'grid grid-cols-1 gap-6 items-start';
+    }
+
+    function renderTools() {
+      const docs = toolsCatalog.filter(t => t.group === 'doc' && t.visible !== false);
+      const imps = toolsCatalog.filter(t => t.group === 'imp' && t.visible !== false);
+      document.getElementById('docCountBadge').textContent = docs.length + ' Tools';
+      document.getElementById('impCountBadge').textContent = imps.length + ' Tools';
+
+      const card = (t, color) => `
+        <button onclick="openTool('${esc(t.id)}')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-${color}-400 hover:bg-${color}-50/50 transition group">
+          <div class="font-bold text-slate-900 text-sm group-hover:text-${color}-700">${esc(t.name)}</div>
+          <div class="text-xs text-slate-500 mt-0.5">${esc(t.desc)}</div>
+        </button>`;
+      document.getElementById('docToolsGrid').innerHTML = docs.map(t => card(t, 'blue')).join('') || '<p class="text-xs text-slate-400">No active tools.</p>';
+      document.getElementById('impToolsGrid').innerHTML = imps.map(t => card(t, 'emerald')).join('') || '<p class="text-xs text-slate-400">No active tools.</p>';
+    }
+
+    function renderYojanas() {
+      const q = document.getElementById('yojanaSearch').value.toLowerCase();
+      const cat = document.getElementById('yojanaCategory').value;
+      const list = yojanas.filter(y =>
+        (cat === 'All' || y.cat === cat) &&
+        (y.title.toLowerCase().includes(q) || y.desc.toLowerCase().includes(q))
+      );
+      document.getElementById('yojanaGrid').innerHTML = list.map(y => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold mb-2">${y.cat}</span>
+            <h3 class="font-bold text-slate-900 text-base">${y.title}</h3>
+            <p class="text-xs text-slate-600 mt-1">${y.desc}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="${y.url}" target="_blank" rel="noopener" class="flex-1 text-center px-3 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition">Direct Apply</a>
+            <button onclick="prefillFormHelp('${esc(y.title)}')" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">Form Help</button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-sm text-slate-500 col-span-full">Koi yojana nahi mili.</p>';
+    }
+
+    function prefillFormHelp(title) {
+      document.getElementById('helpYojana').value = title;
+      document.getElementById('form-help').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('helpName').focus();
+    }
+
+    function updateNav() {
+      const btnAuth = document.getElementById('btnAuthNav');
+      const btnLogout = document.getElementById('btnLogoutNav');
+      const btnMyApps = document.getElementById('btnMyAppsNav');
+      const btnAdmin = document.getElementById('btnAdminNav');
+      btnAuth.classList.toggle('hidden', !!session);
+      btnLogout.classList.toggle('hidden', !session);
+      btnMyApps.classList.toggle('hidden', !(session && session.role === 'user'));
+      btnAdmin.classList.toggle('hidden', !(session && session.role === 'admin'));
+    }
+
+    function openAuthModal(tab) {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthTab(tab || 'login');
+    }
+
+    function switchAuthTab(tab) {
+      ['login','register','admin'].forEach(t => {
+        document.getElementById('form' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab' + t[0].toUpperCase() + t.slice(1));
+        btn.className = 'flex-1 py-2.5 ' + (t === tab ? 'text-blue-700 border-b-2 border-blue-700' : 'text-slate-500');
+      });
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const u = users.find(x => x.email.toLowerCase() === email && x.pass === pass);
+      if (!u) return showToast('Galat email ya password.');
+      if (u.blocked) return showToast('Aapki ID Admin dwara block ki gayi hai.');
+      session = { role: 'user', email: u.email, name: u.name };
+      saveJSON('up_session', session); updateNav(); closeModal('authModal'); showToast('Swagat hai, ' + u.name + '!');
+    }
+
+    function handleUserRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const mobile = document.getElementById('regMobile').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+      if (users.some(x => x.email.toLowerCase() === email)) return showToast('Ye email pehle se registered hai.');
+      const u = { id: 'u' + Date.now(), name, mobile, email, pass, blocked: false, date: new Date().toISOString().slice(0,10) };
+      users.unshift(u); saveJSON('up_users', users);
+      session = { role: 'user', email: u.email, name: u.name };
+      saveJSON('up_session', session); updateNav(); closeModal('authModal'); showToast('Account ban gaya!');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      if (document.getElementById('adminId').value.trim() === ADMIN_ID && document.getElementById('adminPass').value === ADMIN_PASS) {
+        session = { role: 'admin', name: 'Admin' };
+        saveJSON('up_session', session); updateNav(); closeModal('authModal'); openAdminDashboard(); showToast('Admin Login Successful');
+      } else { showToast('Invalid Admin ID or Password'); }
+    }
+
+    function logout() {
+      session = null; saveJSON('up_session', null); updateNav(); showToast('Logged out successfully.');
+    }
+
+    function submitHelpForm(e) {
+      e.preventDefault();
+      const app = {
+        id: 'APP-' + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById('helpName').value.trim(),
+        mobile: document.getElementById('helpMobile').value.trim(),
+        yojana: document.getElementById('helpYojana').value.trim(),
+        city: document.getElementById('helpCity').value.trim(),
+        msg: document.getElementById('helpMsg').value.trim(),
+        status: 'Pending', remark: '',
+        userEmail: session && session.role === 'user' ? session.email : '',
+        date: new Date().toISOString().slice(0,10)
+      };
+      apps.unshift(app); saveJSON('up_apps', apps); e.target.reset(); showToast('Request submit ho gayi! ID: ' + app.id);
+    }
+
+    function openMyApps() {
+      if (!session || session.role !== 'user') return openAuthModal('login');
+      const list = apps.filter(a => a.userEmail === session.email);
+      document.getElementById('myAppsBody').innerHTML = list.length ? list.map(a => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm text-slate-900">${esc(a.yojana)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">${esc(a.status)}</span>
+          </div>
+          <div class="text-xs text-slate-600 mt-1">ID: ${esc(a.id)} • Date: ${esc(a.date)}</div>
+          ${a.remark ? `<div class="text-xs text-emerald-700 mt-1 font-medium">Admin Remark: ${esc(a.remark)}</div>` : ''}
+        </div>`).join('') : '<p class="text-sm text-slate-500">Abhi aapki koi application nahi hai.</p>';
+      document.getElementById('myAppsModal').classList.remove('hidden');
+    }
+
+    function openAdminDashboard() {
+      if (!session || session.role !== 'admin') return openAuthModal('admin');
+      document.getElementById('adminModal').classList.remove('hidden');
+      renderAdminDashboard();
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      ['users','apps','design','tools'].forEach(t => {
+        const el = document.getElementById('adminTab' + t[0].toUpperCase() + t.slice(1));
+        el.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold ' + (t === tab ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700');
+      });
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('adminKpis').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100"><div class="text-xs text-blue-700 font-semibold">Total Users</div><div class="text-2xl font-extrabold text-blue-900">${users.length}</div></div>
+        <div class="p-3.5 rounded-xl bg-red-50 border border-red-100"><div class="text-xs text-red-700 font-semibold">Blocked Users</div><div class="text-2xl font-extrabold text-red-900">${users.filter(u=>u.blocked).length}</div></div>
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100"><div class="text-xs text-emerald-700 font-semibold">Active Tools</div><div class="text-2xl font-extrabold text-emerald-900">${toolsCatalog.filter(t=>t.visible!==false).length}</div></div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-100"><div class="text-xs text-amber-700 font-semibold">Pending Apps</div><div class="text-2xl font-extrabold text-amber-900">${apps.filter(a=>a.status==='Pending').length}</div></div>
+      `;
+
+      const box = document.getElementById('adminContent');
+      if (currentAdminTab === 'users') {
+        box.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-sm text-left border-collapse"><thead><tr class="bg-slate-100 text-slate-700 text-xs uppercase"><th class="p-2.5">Name</th><th class="p-2.5">Email</th><th class="p-2.5">Mobile</th><th class="p-2.5">Status</th><th class="p-2.5">Actions</th></tr></thead><tbody>
+          ${users.map(u => `<tr class="border-b border-slate-100"><td class="p-2.5 font-semibold">${esc(u.name)}</td><td class="p-2.5">${esc(u.email)}</td><td class="p-2.5">${esc(u.mobile)}</td><td class="p-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${u.blocked?'bg-red-100 text-red-700':'bg-emerald-100 text-emerald-700'}">${u.blocked?'Blocked':'Active'}</span></td><td class="p-2.5 flex gap-2"><button onclick="toggleBlockUser('${u.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800">${u.blocked?'Unblock':'Block'}</button><button onclick="deleteUser('${u.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-100 text-red-700">Delete</button></td></tr>`).join('')}
+        </tbody></table></div>`;
+      } else if (currentAdminTab === 'apps') {
+        box.innerHTML = `<div class="space-y-3">${apps.map(a => `
+          <div class="p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><div class="font-bold text-slate-900 text-sm">${esc(a.yojana)} <span class="text-xs font-normal text-slate-500">(${esc(a.id)})</span></div><div class="text-xs text-slate-600">${esc(a.name)} • ${esc(a.mobile)} • ${esc(a.date)}</div></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="updateAppStatus('${a.id}', this.value)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold">${['Pending','In Progress','Approved','Rejected'].map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select>
+              <button onclick="editAppRemark('${a.id}')" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-semibold">Remark</button>
+              <button onclick="deleteApp('${a.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-semibold">Delete</button>
+            </div>
+          </div>`).join('')}</div>`;
+      } else if (currentAdminTab === 'design') {
+        box.innerHTML = `
+          <form onsubmit="saveDesignFromAdmin(event)" class="grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border">
+            <div>
+              <label class="block text-xs font-bold mb-1">Color Theme</label>
+              <select id="cfgTheme" class="w-full px-3 py-2 border rounded-xl text-sm bg-white">
+                <option value="blue" ${designConfig.theme==='blue'?'selected':''}>Royal Blue (Default)</option>
+                <option value="emerald" ${designConfig.theme==='emerald'?'selected':''}>CSC Emerald</option>
+                <option value="saffron" ${designConfig.theme==='saffron'?'selected':''}>UP Saffron</option>
+                <option value="slate" ${designConfig.theme==='slate'?'selected':''}>Dark Slate</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Hero Title</label>
+              <input id="cfgHeroTitle" value="${esc(designConfig.heroTitle)}" class="w-full px-3 py-2 border rounded-xl text-sm bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold mb-1">Hero Subtitle</label>
+              <input id="cfgHeroSub" value="${esc(designConfig.heroSubtitle)}" class="w-full px-3 py-2 border rounded-xl text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Important Info Heading</label>
+              <input id="cfgInfoHead" value="${esc(designConfig.infoHeading)}" class="w-full px-3 py-2 border rounded-xl text-sm bg-white" />
+            </div>
+            <div class="flex items-center gap-5 pt-5 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" id="cfgShowBanner" ${designConfig.showInfoBanner?'checked':''} /> Show Info Banner</label>
+              <label class="flex items-center gap-2"><input type="checkbox" id="cfgSideTools" ${designConfig.sideBySideTools?'checked':''} /> Side-by-Side Tools</label>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold mb-1">Important Info Description</label>
+              <textarea id="cfgInfoDesc" rows="2" class="w-full px-3 py-2 border rounded-xl text-sm bg-white">${esc(designConfig.infoDesc)}</textarea>
+            </div>
+            <div class="sm:col-span-2 flex gap-2">
+              <button type="submit" class="px-5 py-2 rounded-xl bg-blue-700 text-white text-sm font-bold">Save Design</button>
+              <button type="button" onclick="resetDesign()" class="px-4 py-2 rounded-xl border text-sm font-semibold">Reset Default</button>
+            </div>
+          </form>`;
+      } else {
+        box.innerHTML = `
+          <div class="space-y-4">
+            <form onsubmit="addToolFromAdmin(event)" class="grid sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border">
+              <input id="newToolName" required placeholder="Tool Name" class="px-3 py-2 border rounded-xl text-sm bg-white" />
+              <select id="newToolGroup" class="px-3 py-2 border rounded-xl text-sm bg-white">
+                <option value="doc">Document Tool</option>
+                <option value="imp">Important Tool</option>
+              </select>
+              <input id="newToolUrl" placeholder="External Link (optional)" class="px-3 py-2 border rounded-xl text-sm bg-white" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">+ Add Tool</button>
+              <input id="newToolDesc" required placeholder="Short description..." class="sm:col-span-4 px-3 py-2 border rounded-xl text-sm bg-white" />
+            </form>
+            <div class="space-y-2">
+              ${toolsCatalog.map(t => `
+                <div class="p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 mr-1">${t.group.toUpperCase()}</span>
+                    <strong class="text-sm">${esc(t.name)}</strong>
+                    <span class="text-xs text-slate-500 ml-2">${esc(t.desc)}</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="toggleToolVisibility('${t.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${t.visible!==false?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800'}">${t.visible!==false?'Hide':'Show'}</button>
+                    <button onclick="deleteTool('${t.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-100 text-red-700">Delete</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+    }
+
+    function saveDesignFromAdmin(e) {
+      e.preventDefault();
+      designConfig = {
+        theme: document.getElementById('cfgTheme').value,
+        heroTitle: document.getElementById('cfgHeroTitle').value.trim(),
+        heroSubtitle: document.getElementById('cfgHeroSub').value.trim(),
+        infoHeading: document.getElementById('cfgInfoHead').value.trim(),
+        infoDesc: document.getElementById('cfgInfoDesc').value.trim(),
+        showInfoBanner: document.getElementById('cfgShowBanner').checked,
+        sideBySideTools: document.getElementById('cfgSideTools').checked
+      };
+      saveJSON('up_design', designConfig); applyDesign(); showToast('Design updated!');
+    }
+    function resetDesign() {
+      designConfig = { ...DEFAULT_DESIGN }; toolsCatalog = [...DEFAULT_TOOLS];
+      saveJSON('up_design', designConfig); saveJSON('up_tools', toolsCatalog);
+      applyDesign(); renderTools(); renderAdminDashboard(); showToast('Default design & tools restored.');
+    }
+    function addToolFromAdmin(e) {
+      e.preventDefault();
+      const url = document.getElementById('newToolUrl').value.trim();
+      toolsCatalog.unshift({
+        id: 'custom-' + Date.now(),
+        group: document.getElementById('newToolGroup').value,
+        kind: url ? 'link' : 'builtin',
+        name: document.getElementById('newToolName').value.trim(),
+        desc: document.getElementById('newToolDesc').value.trim(),
+        url, visible: true
+      });
+      saveJSON('up_tools', toolsCatalog); renderTools(); renderAdminDashboard(); showToast('Tool added!');
+    }
+    function toggleToolVisibility(id) {
+      const t = toolsCatalog.find(x => x.id === id);
+      if (t) { t.visible = t.visible === false ? true : false; saveJSON('up_tools', toolsCatalog); renderTools(); renderAdminDashboard(); }
+    }
+    function deleteTool(id) {
+      toolsCatalog = toolsCatalog.filter(x => x.id !== id);
+      saveJSON('up_tools', toolsCatalog); renderTools(); renderAdminDashboard(); showToast('Tool removed');
+    }
+    function exportConfigJSON() {
+      const blob = new Blob([JSON.stringify({ design: designConfig, tools: toolsCatalog }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'up-yojna-config.json'; a.click();
+    }
+
+    function toggleBlockUser(id) { const u = users.find(x=>x.id===id); if (u) { u.blocked=!u.blocked; saveJSON('up_users',users); renderAdminDashboard(); } }
+    function deleteUser(id) { users = users.filter(x=>x.id!==id); saveJSON('up_users',users); renderAdminDashboard(); }
+    function updateAppStatus(id, s) { const a = apps.find(x=>x.id===id); if (a) { a.status=s; saveJSON('up_apps',apps); renderAdminDashboard(); } }
+    function editAppRemark(id) { const a = apps.find(x=>x.id===id); if (!a) return; const r = prompt('Remark:', a.remark||''); if (r!==null) { a.remark=r; saveJSON('up_apps',apps); renderAdminDashboard(); } }
+    function deleteApp(id) { apps = apps.filter(x=>x.id!==id); saveJSON('up_apps',apps); renderAdminDashboard(); }
+    function exportUsersCSV() {
+      const rows = [['Name','Email','Mobile','Status','Date'], ...users.map(u=>[u.name,u.email,u.mobile,u.blocked?'Blocked':'Active',u.date])];
+      const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'up_yojna_users.csv'; a.click();
+    }
+
+    function openTool(id) {
+      const t = toolsCatalog.find(x => x.id === id);
+      if (!t) return;
+      if (t.kind === 'link' && t.url) { window.open(t.url, '_blank', 'noopener'); return; }
+      document.getElementById('toolModalTitle').textContent = t.name;
+      const body = document.getElementById('toolModalBody');
+      if (id === 'cgpa') {
+        body.innerHTML = `<div class="grid sm:grid-cols-2 gap-4"><div class="p-4 rounded-xl bg-slate-50 border"><label class="text-xs font-bold">CGPA → % (×9.5)</label><input type="number" step="0.01" class="mt-2 w-full px-3 py-2 border rounded-lg text-sm" oninput="document.getElementById('outPct').textContent=this.value?(this.value*9.5).toFixed(2)+'%':'-'" /><div class="mt-2 text-lg font-extrabold text-blue-700" id="outPct">-</div></div><div class="p-4 rounded-xl bg-slate-50 border"><label class="text-xs font-bold">% → CGPA (÷9.5)</label><input type="number" step="0.1" class="mt-2 w-full px-3 py-2 border rounded-lg text-sm" oninput="document.getElementById('outCgpa').textContent=this.value?(this.value/9.5).toFixed(2):'-'" /><div class="mt-2 text-lg font-extrabold text-emerald-700" id="outCgpa">-</div></div></div>`;
+      } else if (id === 'qr') {
+        body.innerHTML = `<input id="qrText" placeholder="URL ya text..." class="w-full px-3.5 py-2.5 border rounded-xl text-sm" /><button onclick="genQR()" class="px-4 py-2 rounded-xl bg-blue-700 text-white text-sm font-bold">Generate QR</button><div id="qrOut" class="flex justify-center p-4"></div>`;
+      } else if (['resume','cover','qpaper'].includes(id)) {
+        body.innerHTML = `<textarea id="docText" rows="8" class="w-full p-3 border rounded-xl text-sm" placeholder="${esc(t.name)} content..."></textarea><button onclick="printTextDoc('${esc(t.name)}')" class="px-5 py-2 rounded-xl bg-blue-700 text-white text-sm font-bold">Print / Save PDF</button>`;
+      } else {
+        body.innerHTML = `<input type="file" accept="image/*" onchange="handleImgTool(event,'${id}')" class="w-full text-sm border rounded-xl p-2 bg-slate-50" /><div class="flex gap-2"><button onclick="printCanvas()" class="px-4 py-2 rounded-xl bg-blue-700 text-white text-sm font-bold">Print</button><button onclick="downloadCanvas('${id}.png')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">Download PNG</button></div><div class="overflow-auto border rounded-xl p-3 bg-slate-100 flex justify-center"><canvas id="toolCanvas" class="max-w-full bg-white shadow"></canvas></div>`;
+      }
+      document.getElementById('toolModal').classList.remove('hidden');
+    }
+
+    function genQR() { const v = encodeURIComponent(document.getElementById('qrText').value.trim()); if (v) document.getElementById('qrOut').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${v}" class="border p-2 rounded-xl bg-white" />`; }
+    function printTextDoc(title) { const area = document.getElementById('printArea'); area.classList.remove('hidden'); area.innerHTML = `<div style="padding:24px;"><h2>${esc(title)}</h2><pre style="white-space:pre-wrap;">${esc(document.getElementById('docText').value)}</pre></div>`; window.print(); area.classList.add('hidden'); }
+    function handleImgTool(e, id) { const f = e.target.files[0]; if (!f) return; const img = new Image(); img.onload = () => { const c = document.getElementById('toolCanvas'); const ctx = c.getContext('2d'); if (id==='multi-passport'){c.width=840;c.height=560;ctx.fillStyle='#fff';ctx.fillRect(0,0,840,560);for(let r=0;r<2;r++)for(let col=0;col<4;col++){ctx.drawImage(img,20+col*205,20+r*260,185,235);ctx.strokeRect(20+col*205,20+r*260,185,235);}} else if(id==='passport'){c.width=350;c.height=450;ctx.drawImage(img,0,0,350,450);} else {c.width=Math.min(img.width,800);c.height=img.height*(c.width/img.width);ctx.drawImage(img,0,0,c.width,c.height);} }; img.src = URL.createObjectURL(f); }
+    function downloadCanvas(name) { const c = document.getElementById('toolCanvas'); const a = document.createElement('a'); a.download = name; a.href = c.toDataURL('image/png'); a.click(); }
+    function printCanvas() { const c = document.getElementById('toolCanvas'); const area = document.getElementById('printArea'); area.classList.remove('hidden'); area.innerHTML = `<img src="${c.toDataURL('image/png')}" style="max-width:100%;" />`; window.print(); area.classList.add('hidden'); }
+
+    applyDesign();
+    renderTools();
+    renderYojanas();
+    updateNav();
+  </script>
+</body>
+</html>
