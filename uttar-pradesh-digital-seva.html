@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <title>Uttar Pradesh Digital Seva — Yojana, Forms & Document Tools</title>
+  <meta name="description" content="Uttar Pradesh Digital Seva ek private informational aur utility portal hai — sarkari yojana updates, official links, aur daily document/photo tools ek jagah." />
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #f97316;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Notice Bar */
+    .notice-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .notice-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 8px;
+      text-transform: uppercase;
+    }
+    .notice-actions a {
+      color: #fde68a;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 12px;
+    }
+
+    /* Disclaimer Banner */
+    .disclaimer-strip {
+      background: #fff7ed;
+      border-bottom: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 6px 12px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .brand h1 { font-size: 1.15rem; color: var(--primary-dark); line-height: 1.2; }
+    .brand p { font-size: 0.74rem; color: var(--muted); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Hero + Search */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .hero p { font-size: 0.92rem; color: #dbeafe; margin-bottom: 16px; max-width: 680px; }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 680px;
+    }
+    .search-row input, .search-row select {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.92rem;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 24px 0 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h3 { font-size: 1.15rem; color: var(--primary-dark); }
+
+    /* Side-by-side Tools Hubs */
+    .tools-hubs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .tools-hubs { grid-template-columns: 1fr; }
+    }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .hub-card h4 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eff6ff;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .tool-grid { grid-template-columns: 1fr; }
+    }
+    .tool-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tool-item strong { font-size: 0.86rem; color: var(--text); }
+    .tool-item span { font-size: 0.74rem; color: var(--muted); }
+    .tool-item a, .tool-item button {
+      margin-top: 4px;
+      align-self: flex-start;
+    }
+
+    /* Yojana Grid */
+    .yojana-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .yojana-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .yojana-grid { grid-template-columns: 1fr; } }
+
+    .yojana-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .badge-active { background: #dcfce7; color: #166534; }
+    .badge-closed { background: #fee2e2; color: #991b1b; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .yojana-card h4 { font-size: 0.98rem; color: var(--primary-dark); }
+    .yojana-card p { font-size: 0.82rem; color: var(--muted); }
+    .yojana-meta { font-size: 0.78rem; color: #334155; background: #f8fafc; padding: 8px; border-radius: 6px; }
+
+    /* Tracker & Sahayata */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel h4 { margin-bottom: 10px; color: var(--primary-dark); }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    /* Admin Panel */
+    .hidden { display: none !important; }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 768px) { .admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat-card span { font-size: 0.76rem; color: var(--muted); }
+    .stat-card strong { display: block; font-size: 1.4rem; color: var(--primary-dark); margin-top: 4px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; color: var(--primary-dark); }
+
+    .security-note {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #1e3a8a;
+      margin-bottom: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 16px;
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-inner a { color: #93c5fd; text-decoration: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: grid;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Notice Bar -->
+  <div class="notice-bar">
+    <div>
+      <span class="notice-badge">Alert</span>
+      <span id="noticeText">UP CM Kamal Yojana: Official portal cmkamal.up.gov.in 24x7 uplabdh hai — subah/raat mein kam bheed rehti hai.</span>
+    </div>
+    <div class="notice-actions">
+      <a id="headerCallLink" href="tel:9598120284">Call: 9598120284</a>
+      <a id="headerWaLink" href="https://wa.me/919598120284" target="_blank" rel="noopener noreferrer">WhatsApp Sahayata</a>
+    </div>
+  </div>
+
+  <!-- Mandatory Private Portal Disclaimer -->
+  <div class="disclaimer-strip">
+    <strong>Important Disclaimer:</strong> Yeh ek <strong>private informational &amp; utility portal</strong> hai. Iska kisi sarkari vibhag ya official CSC portal se koi seedha sambandh nahi hai. Sabhi links official websites par redirect karte hain.
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-logo">UP</div>
+        <div>
+          <h1 id="siteTitle">Uttar Pradesh Digital Seva</h1>
+          <p id="siteTagline">Yojana Updates, Online Forms &amp; Document Tools</p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" onclick="switchView('home')">Home</button>
+        <button class="btn" onclick="openDisclaimer()">Disclaimer</button>
+        <button class="btn btn-primary" onclick="openAdminModal()">Admin Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="homeView" class="container">
+    <section class="hero">
+      <h2 id="heroTitle">Aapka Bharosemand Digital Sahayata Kendra</h2>
+      <p id="heroSubtitle">UP sarkari yojanaon ki sahi jankari, official links, aur rozana kaam aane wale Document aur Photo Tools ek hi jagah.</p>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Yojana ya tool dhoondhein (jaise: Passport, Kamal, PAN)..." oninput="renderHome()" />
+        <select id="categoryFilter" onchange="renderHome()">
+          <option value="all">Sabhi Categories</option>
+          <option value="yojana">UP Yojana</option>
+          <option value="document">Document Tools</option>
+          <option value="important">Important Tools</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Tool Hubs -->
+    <div class="section-head" id="toolsSectionHead">
+      <h3>Quick Utility Hubs (Side-by-Side)</h3>
+      <span style="font-size:0.8rem;color:var(--muted);">Admin panel se ON/OFF control</span>
+    </div>
+    <section class="tools-hubs" id="toolsHubs">
+      <div class="hub-card" id="docToolsCard">
+        <h4>Document Tools <span id="docCount" style="font-size:0.78rem;color:var(--muted);"></span></h4>
+        <div class="tool-grid" id="docToolsGrid"></div>
+      </div>
+      <div class="hub-card" id="impToolsCard">
+        <h4>Important Tools <span id="impCount" style="font-size:0.78rem;color:var(--muted);"></span></h4>
+        <div class="tool-grid" id="impToolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Yojana Grid -->
+    <div class="section-head">
+      <h3>Featured UP Yojana &amp; Official Links</h3>
+      <span id="yojanaCount" style="font-size:0.8rem;color:var(--muted);"></span>
+    </div>
+    <section class="yojana-grid" id="yojanaGrid"></section>
+
+    <!-- Service Request + Tracker -->
+    <section class="two-col">
+      <div class="panel">
+        <h4>Form / Service Sahayata Request</h4>
+        <form onsubmit="submitRequest(event)">
+          <div class="form-group">
+            <label>Aapka Naam</label>
+            <input type="text" id="reqName" required placeholder="Apna poora naam likhein" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" id="reqPhone" required pattern="[0-9]{10}" placeholder="10 digit mobile number" />
+          </div>
+          <div class="form-group">
+            <label>Kaunsi Seva / Form Chahiye?</label>
+            <input type="text" id="reqService" required placeholder="Jaise: UP CM Kamal Yojana, PAN Resizer, Resume" />
+          </div>
+          <button type="submit" class="btn btn-accent">Request Submit Karein</button>
+        </form>
+        <p id="reqSuccess" style="margin-top:8px;font-size:0.82rem;color:var(--success);font-weight:600;"></p>
+      </div>
+
+      <div class="panel">
+        <h4>Request Status Track Karein</h4>
+        <div class="form-group">
+          <label>Request ID Dalein</label>
+          <input type="text" id="trackIdInput" placeholder="Jaise: UPDS-1001" />
+        </div>
+        <button class="btn btn-primary" onclick="trackRequest()">Status Check Karein</button>
+        <div id="trackResult" style="margin-top:12px;font-size:0.85rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN VIEW -->
+  <main id="adminView" class="container hidden">
+    <div class="section-head">
+      <div>
+        <h3>All-in-One Admin Panel (<span id="activeRoleBadge">Super Admin</span>)</h3>
+        <p style="font-size:0.8rem;color:var(--muted);">Changes live home page par apply honge (Browser LocalStorage demo mode).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="exportBackup()">JSON Backup Download</button>
+        <button class="btn btn-sm" onclick="switchView('home')">View Live Site</button>
+        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+
+    <div class="security-note">
+      <strong>Security Note:</strong> Yeh static HTML file hai, isliye ismein koi real password hardcoded nahi hai. Production launch ke liye <strong>Firebase Auth (2FA/Email) + Firestore Security Rules</strong> ya <strong>Supabase RLS</strong> connect karein taaki server-side authentication aur RBAC enforce ho.
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-grid">
+      <div class="stat-card"><span>Active Yojanayein</span><strong id="statYojana">0</strong></div>
+      <div class="stat-card"><span>Enabled Tools</span><strong id="statTools">0</strong></div>
+      <div class="stat-card"><span>Total Requests</span><strong id="statReq">0</strong></div>
+      <div class="stat-card"><span>Audit Log Entries</span><strong id="statLogs">0</strong></div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+      <button class="btn btn-sm btn-primary" onclick="showAdminTab('site')">Theme &amp; Notice</button>
+      <button class="btn btn-sm" onclick="showAdminTab('yojana')">Yojana CMS</button>
+      <button class="btn btn-sm" onclick="showAdminTab('tools')">Tools Manager</button>
+      <button class="btn btn-sm" onclick="showAdminTab('requests')">Service Requests</button>
+      <button class="btn btn-sm" onclick="showAdminTab('audit')">Audit Logs</button>
+    </div>
+
+    <!-- Tab: Site Settings -->
+    <div id="tab-site" class="panel admin-tab">
+      <h4>Site Identity, Theme &amp; Top Notice (Super Admin)</h4>
+      <div class="two-col" style="margin-top:8px;">
+        <div class="form-group">
+          <label>Site Title</label>
+          <input type="text" id="cfgTitle" />
+        </div>
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input type="text" id="cfgPhone" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Top Notice Bar Alert</label>
+        <input type="text" id="cfgNotice" />
+      </div>
+      <div class="two-col" style="margin-top:8px;">
+        <div class="form-group">
+          <label>Primary Theme Color</label>
+          <input type="color" id="cfgColor" style="height:40px;padding:2px;" />
+        </div>
+        <div class="form-group">
+          <label>Tagline</label>
+          <input type="text" id="cfgTagline" />
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveSiteSettings()">Save &amp; Update Home Page</button>
+    </div>
+
+    <!-- Tab: Yojana CMS -->
+    <div id="tab-yojana" class="panel admin-tab hidden">
+      <h4>Yojana &amp; Official Links CMS</h4>
+      <form onsubmit="addYojana(event)" style="margin-bottom:16px;">
+        <div class="two-col" style="margin-top:0;">
+          <div class="form-group"><label>Yojana Name</label><input type="text" id="yName" required /></div>
+          <div class="form-group"><label>Official URL</label><input type="url" id="yUrl" required placeholder="https://..." /></div>
+          <div class="form-group"><label>Eligibility / Short Info</label><input type="text" id="yInfo" required /></div>
+          <div class="form-group"><label>Documents</label><input type="text" id="yDocs" required placeholder="Aadhaar, Bank Passbook, Photo" /></div>
+        </div>
+        <button type="submit" class="btn btn-accent btn-sm">+ Nayi Yojana Add Karein</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Status</th><th>Link</th><th>Action</th></tr></thead>
+          <tbody id="adminYojanaTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab: Tools Manager -->
+    <div id="tab-tools" class="panel admin-tab hidden">
+      <h4>Tools Enable / Disable Manager</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool Name</th><th>Category</th><th>Status</th><th>Toggle</th></tr></thead>
+          <tbody id="adminToolsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab: Service Requests -->
+    <div id="tab-requests" class="panel admin-tab hidden">
+      <h4>Service Requests (Operator / Admin)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Service</th><th>Status</th></tr></thead>
+          <tbody id="adminRequestsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab: Audit Logs -->
+    <div id="tab-audit" class="panel admin-tab hidden">
+      <h4>Activity &amp; Audit Logs</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Role</th><th>Action</th></tr></thead>
+          <tbody id="adminLogsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Login Modal (RBAC Demo without hardcoded password) -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="color:var(--primary-dark);margin-bottom:6px;">Admin Portal Access</h3>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">
+        Demo preview mode: Real deployment mein yahan <strong>Firebase Auth / 2FA</strong> connect karein. Koi bhi password is static file mein hardcoded nahi hai.
+      </p>
+      <div class="form-group">
+        <label>Admin ID</label>
+        <input type="text" id="loginUser" value="Mrsushil" />
+      </div>
+      <div class="form-group">
+        <label>Role Select Karein (RBAC Preview)</label>
+        <select id="loginRole">
+          <option value="Super Admin">Super Admin (All Controls)</option>
+          <option value="Content Editor">Content Editor (Yojana &amp; Links)</option>
+          <option value="Operator">Operator (Requests Status Only)</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button class="btn" onclick="closeAdminModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="loginAdmin()">Open Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclaimer Modal -->
+  <div id="disclaimerModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 style="color:var(--primary-dark);margin-bottom:8px;">Disclaimer &amp; Privacy Policy</h3>
+      <p style="font-size:0.84rem;color:#334155;margin-bottom:8px;">
+        <strong>Uttar Pradesh Digital Seva</strong> ek private informational aur utility portal hai. Hum kisi bhi sarkari vibhag, ministry, ya official CSC portal se sambandhit nahi hain.
+      </p>
+      <p style="font-size:0.84rem;color:#334155;margin-bottom:12px;">
+        Aavedan karne se pehle kripaya sambandhit sarkari website par jaankar jankari ki pushti karein. Is static demo version mein data sirf aapke browser ke <code>localStorage</code> mein store hota hai.
+      </p>
+      <button class="btn btn-primary" onclick="closeDisclaimer()">Samajh Gaya</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Uttar Pradesh Digital Seva</strong><br />
+        <span>Private Informational &amp; Document Tools Portal | Sahayata: <span id="footerPhone">9598120284</span></span>
+      </div>
+      <div>
+        <a href="javascript:void(0)" onclick="openDisclaimer()">Disclaimer</a> &nbsp;|&nbsp;
+        <a href="javascript:void(0)" onclick="openDisclaimer()">Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="javascript:void(0)" onclick="openAdminModal()">Admin Access</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "upds_portal_state_v1";
+
+    const DEFAULT_STATE = {
+      config: {
+        title: "Uttar Pradesh Digital Seva",
+        tagline: "Yojana Updates, Online Forms & Document Tools",
+        phone: "9598120284",
+        notice: "UP CM Kamal Yojana: Official portal cmkamal.up.gov.in 24x7 uplabdh hai — subah/raat mein kam bheed rehti hai.",
+        color: "#1d4ed8"
+      },
+      yojanas: [
+        {
+          id: "y1",
+          name: "UP CM Kamal Yojana",
+          info: "Official portal 24 ghante chalu hai. Gram Sachivalaya ya CSC se muft sahayata le sakte hain.",
+          docs: "Aadhaar, Residence Proof, Bank Passbook, Photo",
+          url: "https://cmkamal.up.gov.in",
+          status: "Active"
+        },
+        {
+          id: "y2",
+          name: "PM-KISAN Samman Nidhi",
+          info: "Kisanon ke liye varshik sahayata rashi aur e-KYC status check.",
+          docs: "Aadhaar, Khatoni, Bank Account",
+          url: "https://pmkisan.gov.in",
+          status: "Active"
+        },
+        {
+          id: "y3",
+          name: "UP Scholarship Portal",
+          info: "Pre-matric aur Post-matric chhatravritti aavedan aur status.",
+          docs: "Income/Caste Certificate, Fee Receipt, Aadhaar",
+          url: "https://scholarship.up.gov.in",
+          status: "Active"
+        }
+      ],
+      tools: [
+        { id: "t1", name: "Resume / CV Maker", cat: "document", desc: "Clean PDF resume builder", enabled: true },
+        { id: "t2", name: "Cover Letter Generator", cat: "document", desc: "Job & form cover letter", enabled: true },
+        { id: "t3", name: "Admit Card Manager", cat: "document", desc: "Organize & print admit cards", enabled: true },
+        { id: "t4", name: "Question Paper Maker", cat: "document", desc: "School/coaching paper format", enabled: true },
+        { id: "t5", name: "CGPA Calculator", cat: "document", desc: "CGPA to percentage convert", enabled: true },
+        { id: "t6", name: "QR Code Generator", cat: "document", desc: "UPI / link QR banayein", enabled: true },
+        { id: "t7", name: "Passport Photo Maker", cat: "important", desc: "Single passport size crop", enabled: true },
+        { id: "t8", name: "Multiple Passport Photo", cat: "important", desc: "A4 sheet par multiple print", enabled: true },
+        { id: "t9", name: "PAN Photo & Sign Resizer", cat: "important", desc: "NSDL/UTIITSL exact size", enabled: true },
+        { id: "t10", name: "Govt ID & Card Print", cat: "important", desc: "Front-back aligned layout", enabled: true },
+        { id: "t11", name: "Aadhaar Card Auto Crop", cat: "important", desc: "Clean ID card crop tool", enabled: true },
+        { id: "t12", name: "PVC ID & Card Print", cat: "important", desc: "PVC size card ready", enabled: true },
+        { id: "t13", name: "WhatsApp Image Print", cat: "important", desc: "Direct clean A4 print", enabled: true },
+        { id: "t14", name: "Smart Scanner", cat: "important", desc: "Document scan & enhance", enabled: true }
+      ],
+      requests: [
+        { id: "UPDS-1001", name: "Demo User", phone: "9598120284", service: "UP CM Kamal Yojana Info", status: "Pending" }
+      ],
+      logs: [
+        { time: new Date().toLocaleString("en-IN"), role: "System", action: "Portal initialized with default UPDS configuration." }
+      ]
+    };
+
+    let state = loadState();
+    let currentRole = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addLog(action) {
+      state.logs.unshift({
+        time: new Date().toLocaleString("en-IN"),
+        role: currentRole || "Public",
+        action
+      });
+      state.logs = state.logs.slice(0, 100);
+      saveState();
+    }
+
+    function applyThemeAndConfig() {
+      document.documentElement.style.setProperty("--primary", state.config.color);
+      document.getElementById("siteTitle").textContent = state.config.title;
+      document.getElementById("siteTagline").textContent = state.config.tagline;
+      document.getElementById("noticeText").textContent = state.config.notice;
+      document.getElementById("headerCallLink").textContent = "Call: " + state.config.phone;
+      document.getElementById("headerCallLink").href = "tel:" + state.config.phone;
+      document.getElementById("headerWaLink").href = "https://wa.me/91" + state.config.phone.replace(/\D/g, "");
+      document.getElementById("footerPhone").textContent = state.config.phone;
+    }
+
+    function renderHome() {
+      applyThemeAndConfig();
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+
+      // Render Tools
+      const docTools = state.tools.filter(t => t.enabled && t.cat === "document" && (cat === "all" || cat === "document") && t.name.toLowerCase().includes(q));
+      const impTools = state.tools.filter(t => t.enabled && t.cat === "important" && (cat === "all" || cat === "important") && t.name.toLowerCase().includes(q));
+
+      document.getElementById("docCount").textContent = docTools.length + " tools";
+      document.getElementById("impCount").textContent = impTools.length + " tools";
+
+      document.getElementById("docToolsGrid").innerHTML = docTools.map(t => `
+        <div class="tool-item">
+          <strong>${t.name}</strong>
+          <span>${t.desc}</span>
+          <button class="btn btn-sm" onclick="alert('${t.name} — ready to connect with your tool page/modal.')">Open Tool</button>
+        </div>
+      `).join("") || `<p style="font-size:0.8rem;color:var(--muted);">Koi document tool match nahi hua.</p>`;
+
+      document.getElementById("impToolsGrid").innerHTML = impTools.map(t => `
+        <div class="tool-item">
+          <strong>${t.name}</strong>
+          <span>${t.desc}</span>
+          <button class="btn btn-sm" onclick="alert('${t.name} — ready to connect with your tool page/modal.')">Open Tool</button>
+        </div>
+      `).join("") || `<p style="font-size:0.8rem;color:var(--muted);">Koi important tool match nahi hua.</p>`;
+
+      // Render Yojanas
+      const yList = state.yojanas.filter(y => (cat === "all" || cat === "yojana") && (y.name.toLowerCase().includes(q) || y.info.toLowerCase().includes(q)));
+      document.getElementById("yojanaCount").textContent = yList.length + " yojanayein";
+      document.getElementById("yojanaGrid").innerHTML = yList.map(y => `
+        <article class="yojana-card">
+          <span class="badge ${y.status === 'Active' ? 'badge-active' : 'badge-closed'}">${y.status}</span>
+          <h4>${y.name}</h4>
+          <p>${y.info}</p>
+          <div class="yojana-meta"><strong>Documents:</strong> ${y.docs}</div>
+          <a href="${y.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top:auto;">Official Website ↗</a>
+        </article>
+      `).join("") || `<p style="color:var(--muted);font-size:0.88rem;">Koi yojana nahi mili.</p>`;
+    }
+
+    function submitRequest(e) {
+      e.preventDefault();
+      const id = "UPDS-" + (1001 + state.requests.length);
+      const req = {
+        id,
+        name: document.getElementById("reqName").value.trim(),
+        phone: document.getElementById("reqPhone").value.trim(),
+        service: document.getElementById("reqService").value.trim(),
+        status: "Pending"
+      };
+      state.requests.unshift(req);
+      addLog("New service request submitted: " + id);
+      e.target.reset();
+      document.getElementById("reqSuccess").textContent = "Request submit ho gayi! Aapki Tracking ID hai: " + id;
+    }
+
+    function trackRequest() {
+      const id = document.getElementById("trackIdInput").value.trim().toUpperCase();
+      const found = state.requests.find(r => r.id.toUpperCase() === id);
+      const el = document.getElementById("trackResult");
+      if (!found) {
+        el.innerHTML = `<span style="color:var(--danger);">Is ID se koi request nahi mili.</span>`;
+        return;
+      }
+      el.innerHTML = `<strong>${found.id}</strong> — ${found.service}<br/>Status: <span class="badge ${found.status === 'Completed' ? 'badge-active' : 'badge-pending'}">${found.status}</span>`;
+    }
+
+    /* Navigation & Modals */
+    function switchView(view) {
+      document.getElementById("homeView").classList.toggle("hidden", view !== "home");
+      document.getElementById("adminView").classList.toggle("hidden", view !== "admin");
+      if (view === "home") renderHome();
+      if (view === "admin") renderAdmin();
+    }
+    function openAdminModal() { document.getElementById("adminModal").classList.remove("hidden"); }
+    function closeAdminModal() { document.getElementById("adminModal").classList.add("hidden"); }
+    function openDisclaimer() { document.getElementById("disclaimerModal").classList.remove("hidden"); }
+    function closeDisclaimer() { document.getElementById("disclaimerModal").classList.add("hidden"); }
+
+    function loginAdmin() {
+      const user = document.getElementById("loginUser").value.trim() || "Admin";
+      currentRole = document.getElementById("loginRole").value;
+      document.getElementById("activeRoleBadge").textContent = user + " • " + currentRole;
+      addLog("Admin panel opened by " + user + " (" + currentRole + ")");
+      closeAdminModal();
+      switchView("admin");
+    }
+
+    function logoutAdmin() {
+      addLog("Admin logged out.");
+      currentRole = null;
+      switchView("home");
+    }
+
+    function showAdminTab(tab) {
+      document.querySelectorAll(".admin-tab").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+    }
+
+    function renderAdmin() {
+      document.getElementById("statYojana").textContent = state.yojanas.filter(y => y.status === "Active").length;
+      document.getElementById("statTools").textContent = state.tools.filter(t => t.enabled).length;
+      document.getElementById("statReq").textContent = state.requests.length;
+      document.getElementById("statLogs").textContent = state.logs.length;
+
+      document.getElementById("cfgTitle").value = state.config.title;
+      document.getElementById("cfgTagline").value = state.config.tagline;
+      document.getElementById("cfgPhone").value = state.config.phone;
+      document.getElementById("cfgNotice").value = state.config.notice;
+      document.getElementById("cfgColor").value = state.config.color;
+
+      document.getElementById("adminYojanaTable").innerHTML = state.yojanas.map(y => `
+        <tr>
+          <td><strong>${y.name}</strong></td>
+          <td><span class="badge ${y.status === 'Active' ? 'badge-active' : 'badge-closed'}">${y.status}</span></td>
+          <td><a href="${y.url}" target="_blank" rel="noopener noreferrer">Check Link</a></td>
+          <td>
+            <button class="btn btn-sm" onclick="toggleYojana('${y.id}')">Toggle</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteYojana('${y.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("adminToolsTable").innerHTML = state.tools.map(t => `
+        <tr>
+          <td>${t.name}</td>
+          <td>${t.cat}</td>
+          <td><span class="badge ${t.enabled ? 'badge-active' : 'badge-closed'}">${t.enabled ? 'Enabled' : 'Disabled'}</span></td>
+          <td><button class="btn btn-sm" onclick="toggleTool('${t.id}')">${t.enabled ? 'Disable' : 'Enable'}</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("adminRequestsTable").innerHTML = state.requests.map(r => `
+        <tr>
+          <td><strong>${r.id}</strong></td>
+          <td>${r.name}</td>
+          <td>${r.phone}</td>
+          <td>${r.service}</td>
+          <td>
+            <select onchange="updateReqStatus('${r.id}', this.value)">
+              <option ${r.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option ${r.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+              <option ${r.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option ${r.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("adminLogsTable").innerHTML = state.logs.map(l => `
+        <tr><td>${l.time}</td><td>${l.role}</td><td>${l.action}</td></tr>
+      `).join("");
+    }
+
+    function saveSiteSettings() {
+      if (currentRole !== "Super Admin") { alert("RBAC Rule: Sirf Super Admin hi site settings badal sakta hai."); return; }
+      state.config.title = document.getElementById("cfgTitle").value.trim();
+      state.config.tagline = document.getElementById("cfgTagline").value.trim();
+      state.config.phone = document.getElementById("cfgPhone").value.trim();
+      state.config.notice = document.getElementById("cfgNotice").value.trim();
+      state.config.color = document.getElementById("cfgColor").value;
+      addLog("Site theme & notice updated.");
+      applyThemeAndConfig();
+      alert("Settings save ho gayi! Home page update ho chuka hai.");
+    }
+
+    function addYojana(e) {
+      e.preventDefault();
+      if (currentRole === "Operator") { alert("RBAC Rule: Operator nayi yojana add nahi kar sakta."); return; }
+      state.yojanas.unshift({
+        id: "y" + Date.now(),
+        name: document.getElementById("yName").value.trim(),
+        url: document.getElementById("yUrl").value.trim(),
+        info: document.getElementById("yInfo").value.trim(),
+        docs: document.getElementById("yDocs").value.trim(),
+        status: "Active"
+      });
+      addLog("New Yojana added: " + document.getElementById("yName").value.trim());
+      e.target.reset();
+      renderAdmin();
+    }
+
+    function toggleYojana(id) {
+      if (currentRole === "Operator") { alert("Permission denied."); return; }
+      const y = state.yojanas.find(x => x.id === id);
+      if (y) { y.status = y.status === "Active" ? "Closed" : "Active"; addLog("Yojana status toggled: " + y.name); renderAdmin(); }
+    }
+
+    function deleteYojana(id) {
+      if (currentRole !== "Super Admin") { alert("RBAC Rule: Delete sirf Super Admin kar sakta hai."); return; }
+      state.yojanas = state.yojanas.filter(x => x.id !== id);
+      addLog("Yojana deleted: " + id);
+      renderAdmin();
+    }
+
+    function toggleTool(id) {
+      if (currentRole !== "Super Admin") { alert("RBAC Rule: Tools toggle sirf Super Admin kar sakta hai."); return; }
+      const t = state.tools.find(x => x.id === id);
+      if (t) { t.enabled = !t.enabled; addLog("Tool toggled: " + t.name + " -> " + (t.enabled ? "ON" : "OFF")); renderAdmin(); }
+    }
+
+    function updateReqStatus(id, status) {
+      const r = state.requests.find(x => x.id === id);
+      if (r) { r.status = status; addLog("Request " + id + " marked " + status); renderAdmin(); }
+    }
+
+    function exportBackup() {
+      if (currentRole !== "Super Admin") { alert("RBAC Rule: Backup export sirf Super Admin ke liye hai."); return; }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "up-digital-seva-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.click();
+      addLog("JSON backup exported.");
+      renderAdmin();
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
